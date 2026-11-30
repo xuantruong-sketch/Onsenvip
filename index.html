@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mỹ Nữ Onsen Pro</title>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="lvl-tag">👑 Chủ Nhân Lv.<span id="p-lv">1</span></div>
+  <div class="res-pill">🪙 <span id="gold">3000</span></div>
+  <div class="res-pill">🧪 <span id="exp">1200</span></div>
+  <div class="res-pill">💎 <span id="gem">2500</span></div>
+  <div class="res-pill">⚔️ <span id="power">0</span></div>
+</div>
+
+<!-- 1. SẢNH QUÁN TRỌ -->
+<div id="p-inn" class="page active">
+  <div style="display:flex;justify-content:space-between;width:100%;font-size:12px;margin-bottom:6px;">
+    <span style="color:#ff5d8f;font-weight:bold;">🏮 Quán Trọ Cấp <span id="inn-lv">1</span></span>
+    <span style="color:#ffd166;font-weight:bold;">+<span id="inc">30</span> 🪙/giây</span>
+  </div>
+
+  <div class="inn-hall">
+    <span class="sakura" style="left:15%;animation-delay:0s;">🌸</span>
+    <span class="sakura" style="left:45%;animation-delay:2s;">🌸</span>
+    <span class="sakura" style="left:78%;animation-delay:4s;">🌸</span>
+
+    <div class="room-card" onclick="openRoom('gacha')"><span style="font-size:26px;">⛩️</span>Cổng Lữ Khách<small style="color:#c77dff;">(Triệu hồi Gacha)</small></div>
+    <div class="room-card" onclick="openRoom('onsen')"><span style="font-size:26px;">♨️</span>Suối Nước Nóng<small style="color:#1d7874;">(Tăng Hảo Cảm)</small></div>
+    <div class="room-card" onclick="openRoom('banquet')"><span style="font-size:26px;">🍻</span>Tiệc Chung<small style="color:#d97706;">(Yến Tiệc Đội)</small></div>
+    <div class="room-card" onclick="openRoom('forge')"><span style="font-size:26px;">⚒️</span>Bảng Ghép<small style="color:#4361ee;">(Ghép Trang Bị)</small></div>
+    <div class="room-card" onclick="openRoom('treasure')"><span style="font-size:26px;">🎡</span>Bí Bảo Meow<small style="color:#e11d48;">(Vòng Quay Quà)</small></div>
+    <div class="room-card" onclick="openRoom('quest')"><span style="font-size:26px;">📜</span>Nhiệm Vụ<small style="color:#059669;">(Nhận Thưởng)</small></div>
+  </div>
+
+  <div style="display:flex;gap:8px;width:100%;max-width:330px;">
+    <button class="btn" onclick="upInn()">⬆️ Nâng Quán (<span id="cost">200</span>🪙)</button>
+    <button class="btn" style="background:linear-gradient(45deg,#4cc9f0,#4361ee);" onclick="buyGem()">🔄 1000🪙 = 300💎</button>
+  </div>
+  <button class="btn" style="background:#261f3d;font-size:11px;padding:7px;" onclick="resetAll()">🗑️ Xóa dữ liệu chơi lại từ đầu</button>
+</div>
+<!-- 2. MẠO HIỂM -->
+<div id="p-adv" class="page">
+  <div id="adv-farm-view" style="width:100%;display:flex;flex-direction:column;align-items:center;">
+    <div style="display:flex;justify-content:space-between;width:100%;font-size:12px;margin-bottom:6px;">
+      <span style="color:#ffd166;font-weight:bold;">🗺️ Chương <span id="stage-txt">1</span></span>
+      <span style="color:#06d6a0;font-weight:bold;">Túi trang bị: <span id="bag-cnt">0</span> món</span>
+    </div>
+    <div class="afk-map">
+      <div style="font-size:11px;background:rgba(0,0,0,0.55);padding:4px 8px;border-radius:8px;align-self:flex-start;">
+        ⚡ Farm tự động: +<span id="rate-gold">25</span>🪙 & +<span id="rate-exp">18</span>🧪 / 2s
+      </div>
+      <div class="afk-road" id="patrol-team"></div>
+      <div class="chest-bar" onclick="claimChest()">
+        <div>
+          <div style="font-size:12px;font-weight:bold;color:#ffd166;">🎁 Rương Mạo Hiểm Tích Lũy</div>
+          <div style="font-size:11px;color:#eee;">Đang chứa: <b id="chest-gold">0</b>🪙 | <b id="chest-exp">0</b>🧪</div>
+        </div>
+        <button style="background:#ff9e00;border:none;border-radius:12px;padding:7px 14px;color:#000;font-weight:bold;font-size:12px;">Nhận</button>
+      </div>
+    </div>
+    <button class="btn" style="background:linear-gradient(45deg,#ff5400,#ff9e00);font-size:14px;padding:13px;" onclick="startChallenge()">
+      ⚔️ KHIÊU CHIẾN ẢI <span id="boss-stage">1</span> (RƠI TRANG BỊ)
+    </button>
+  </div>
+
+  <div id="adv-battle-view" style="width:100%;display:none;flex-direction:column;align-items:center;">
+    <div style="display:flex;justify-content:space-between;width:100%;font-size:12px;margin-bottom:6px;">
+      <span style="color:#ff5d8f;font-weight:bold;">🔥 Khiêu Chiến Ải <span id="b-stage">1</span></span>
+      <span id="synergy-txt" style="color:#ffd166;font-weight:bold;">Hệ: +0%</span>
+    </div>
+    <div class="arena" id="arena-box">
+      <div class="side"><div class="col" id="h-back"></div><div class="col" id="h-front"></div></div>
+      <div style="display:flex;align-items:center;font-weight:900;color:#ff5d8f;font-size:14px;">VS</div>
+      <div class="side"><div class="col" id="e-front"></div><div class="col" id="e-back"></div></div>
+    </div>
+    <button class="btn" id="ult-btn" onclick="castUlt()">🔥 KÍCH HOẠT SÁCH MA ĐẠO (ĐÁNH LAN)</button>
+    <button class="btn" style="background:#261f3d;padding:8px;font-size:12px;" onclick="showFarmView()">🔙 Rút lui về Bản Đồ Farm</button>
+  </div>
+</div>
+
+<!-- 3. MỸ NỮ -->
+<div id="p-hero" class="page">
+  <div class="sec-title" id="form-guide">🎯 Chạm 1 ô rồi chạm ô khác để đổi vị trí đội hình</div>
+  <div class="form-board">
+    <div class="form-col"><div style="font-size:10px;text-align:center;color:#aaa;">🏹 HÀNG SAU</div><div id="f-slot-3"></div><div id="f-slot-4"></div><div id="f-slot-5"></div></div>
+    <div class="form-col"><div style="font-size:10px;text-align:center;color:#aaa;">🛡️ HÀNG TRƯỚC</div><div id="f-slot-0"></div><div id="f-slot-1"></div><div id="f-slot-2"></div></div>
+  </div>
+  <div class="sec-title">💃 Kho Mỹ Nữ (Chạm vào thẻ để Bồi Dưỡng & Mặc Trang Bị)</div>
+  <div class="grid" id="grid-roster"></div>
+</div>
+<!-- 6 PHÒNG CON TRONG QUÁN TRỌ -->
+<div id="room-gacha" class="sub-room">
+  <button style="align-self:flex-start;background:#261f3d;border:none;color:#fff;padding:6px 12px;border-radius:10px;font-weight:bold;" onclick="closeRooms()">⬅️ Về Quán Trọ</button>
+  <h3 style="text-align:center;color:#ff5d8f;margin:8px 0;">⛩️ Cổng Lữ Khách Mỹ Nữ</h3>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(circle,#3b1d5e,#0f0c18);border-radius:16px;padding:15px;">
+    <div style="font-size:85px;animation:float25D 2s infinite;">👘</div>
+    <p style="font-size:12px;color:#ffd166;text-align:center;">12 Mỹ Nữ 5 Hệ Nguyên Tố • Quay trùng nhận Mảnh Tăng Sao!</p>
+    <div style="display:flex;gap:8px;width:100%;">
+      <button class="btn" onclick="pull(1)">✨ Triệu Hồi x1 (100💎)</button>
+      <button class="btn" style="background:linear-gradient(45deg,#ff9e00,#ff5400)" onclick="pull(10)">🔥 Triệu Hồi x10 (900💎)</button>
+    </div>
+  </div>
+</div>
+
+<div id="room-onsen" class="sub-room">
+  <button style="align-self:flex-start;background:#261f3d;border:none;color:#fff;padding:6px 12px;border-radius:10px;font-weight:bold;" onclick="closeRooms()">⬅️ Về Quán Trọ</button>
+  <h3 style="text-align:center;color:#4cc9f0;margin:8px 0;">♨️ Suối Nước Nóng</h3>
+  <div style="width:100%;height:240px;border-radius:16px;background:linear-gradient(180deg,#3b2338,#1c7c7d);border:2px solid #59a5a6;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:10px 0;">
+    <div id="onsen-hero-icon" style="font-size:80px;animation:float25D 2.2s infinite;">🦊</div>
+    <div id="onsen-hero-name" style="font-weight:bold;margin-top:6px;">Hồ Ly Tamamo</div>
+    <div style="font-size:12px;color:#ffd166;margin-top:4px;">❤️ Hảo Cảm Cấp <span id="aff-lv">1</span> (+<span id="aff-bonus">5</span>% Toàn Đội)</div>
+  </div>
+  <button class="btn" onclick="interactOnsen()">💕 Tương Tác & Tặng Quà (200 🪙)</button>
+  <button class="btn" style="background:#261f3d;" onclick="switchOnsenHero()">🔄 Thay Thế Mỹ Nữ Tắm Suối</button>
+</div>
+
+<div id="room-banquet" class="sub-room">
+  <button style="align-self:flex-start;background:#261f3d;border:none;color:#fff;padding:6px 12px;border-radius:10px;font-weight:bold;" onclick="closeRooms()">⬅️ Về Quán Trọ</button>
+  <h3 style="text-align:center;color:#ffd166;margin:8px 0;">🍻 Yến Tiệc Quán Trọ (Cấp <span id="banq-lv">1</span>)</h3>
+  <p style="font-size:12px;color:#ccc;text-align:center;margin:0;">6 Mỹ Nữ đội hình mạo hiểm cùng dự tiệc (+<span id="banq-bonus">5</span>% Công & Máu)</p>
+  <div id="banquet-chars" style="width:100%;height:220px;border-radius:16px;background:radial-gradient(circle,#6e472b,#362115);border:2px solid #9c6b43;display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;padding:12px;margin:10px 0;"></div>
+  <button class="btn" style="background:linear-gradient(45deg,#f59e0b,#d97706);" onclick="upgradeBanquet()">🍖 Tổ Chức Yến Tiệc (<span id="banq-cost">300</span> 🪙)</button>
+</div>
+
+<div id="room-forge" class="sub-room">
+  <button style="align-self:flex-start;background:#261f3d;border:none;color:#fff;padding:6px 12px;border-radius:10px;font-weight:bold;" onclick="closeRooms()">⬅️ Về Quán Trọ</button>
+  <h3 style="text-align:center;color:#4cc9f0;margin:8px 0;">⚒️ Bảng Ghép Trang Bị (3 món -> 1 món bậc cao)</h3>
+  <button class="btn" style="background:linear-gradient(45deg,#06d6a0,#118ab2);margin-top:0;" onclick="quickForge()">⚡ Ghép Nhanh Tất Cả Trang Bị Trùng</button>
+  <div id="forge-bag" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;margin-top:10px;"></div>
+</div>
+
+<div id="room-treasure" class="sub-room">
+  <button style="align-self:flex-start;background:#261f3d;border:none;color:#fff;padding:6px 12px;border-radius:10px;font-weight:bold;" onclick="closeRooms()">⬅️ Về Quán Trọ</button>
+  <h3 style="text-align:center;color:#ff9e00;margin:8px 0;">🎡 Vòng Quay Bí Bảo Meow</h3>
+  <div id="treasure-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin:12px 0;"></div>
+  <button class="btn" style="background:linear-gradient(45deg,#ff9e00,#ff5400);" onclick="spinTreasure()">🎲 Quay Bí Bảo (150 💎)</button>
+</div>
+
+<div id="room-quest" class="sub-room">
+  <button style="align-self:flex-start;background:#261f3d;border:none;color:#fff;padding:6px 12px;border-radius:10px;font-weight:bold;" onclick="closeRooms()">⬅️ Về Quán Trọ</button>
+  <h3 style="text-align:center;color:#06d6a0;margin:8px 0;">📜 Nhiệm Vụ & Thành Tựu</h3>
+  <div id="quest-list" style="display:flex;flex-direction:column;gap:8px;width:100%;margin-top:8px;"></div>
+</div>
+
+<!-- MÀN HÌNH CHI TIẾT BỒI DƯỠNG NHÂN VẬT -->
+<div id="hero-detail">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <button style="background:#261f3d;border:none;color:#fff;padding:6px 12px;border-radius:10px;font-weight:bold;" onclick="closeDetail()">⬅️ Quay lại</button>
+    <span id="dt-rank" style="font-weight:bold;color:#ff9e00;">SSR</span>
+    <span id="dt-star" style="color:#ffd166;font-size:14px;">★★★</span>
+  </div>
+  <div style="text-align:center;margin:8px 0;">
+    <div id="dt-icon" style="font-size:72px;animation:float25D 2s infinite;">🦊</div>
+    <h3 id="dt-name" style="margin:4px 0;">Tên Nhân Vật</h3>
+    <div id="dt-skill" style="font-size:11px;color:#ff8fa3;margin-bottom:4px;">Tuyệt kỹ: Hỏa Hồ Liên Kích</div>
+    <div style="font-size:12px;color:#06d6a0;font-weight:bold;">Cấp <span id="dt-lv">1</span> / <span id="dt-maxlv">20</span> • Lực chiến: <span id="dt-pwr">0</span></div>
+    <div style="font-size:12px;color:#ccc;margin-top:3px;">⚔️ Công: <b id="dt-atk">0</b> | ❤️ Máu: <b id="dt-hp">0</b></div>
+  </div>
+  <div class="gear-row" id="dt-gears"></div>
+  <div id="dt-panel" style="background:#1b162b;padding:12px;border-radius:12px;border:1px solid #3c3456;text-align:center;"></div>
+  <div class="sub-tabs">
+    <button class="active" onclick="setDetailTab('lv', this)">⬆️ Tăng Cấp</button>
+    <button onclick="setDetailTab('star', this)">🌙 Tăng Sao</button>
+    <button onclick="setDetailTab('gem', this)">🔮 Thiểm Tinh</button>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="active" onclick="go('inn', this)">🏮 Quán Trọ</button>
+  <button onclick="go('adv', this)">⚔️ Mạo Hiểm</button>
+  <button onclick="go('hero', this)">💃 Mỹ Nữ</button>
+</div>
+
+<div id="modal" onclick="this.style.display='none'">
+  <h3 style="color:#ffd166;">🎉 THÔNG BÁO</h3>
+  <div id="modal-body" style="max-height:65vh;overflow-y:auto;width:100%;max-width:340px;"></div>
+  <p style="font-size:12px;color:#aaa;margin-top:10px;">(Chạm để đóng)</p>
+</div>
+
+<script src="data.js?v=1"></script>
+<script src="engine.js?v=1"></script>
+</body>
+</html>
